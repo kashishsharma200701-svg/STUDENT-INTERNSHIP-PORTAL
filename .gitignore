@@ -1,0 +1,10 @@
+﻿backend/target/
+**/target/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+*.iml
+application-local.properties

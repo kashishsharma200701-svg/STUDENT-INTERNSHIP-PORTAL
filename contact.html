@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | InternConnect</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.contact-hero {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+.contact-hero span {
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.contact-hero h1 {
+    color: #172554;
+    font-size: clamp(32px, 5vw, 46px);
+    margin: 16px 0;
+}
+.contact-hero p {
+    color: #64748b;
+    max-width: 600px;
+    line-height: 1.8;
+    margin: auto;
+}
+.contact-layout {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 28px;
+}
+.contact-info {
+    background: #172554;
+    color: white;
+    padding: 32px;
+    border-radius: 20px;
+}
+.contact-info h2 { font-size: 27px; }
+.contact-info > p {
+    color: #dbeafe;
+    line-height: 1.8;
+}
+.contact-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #ffffff25;
+}
+.contact-item strong { display: block; margin-bottom: 7px; }
+.contact-item p {
+    color: #dbeafe;
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.contact-form {
+    padding: 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #1725540c;
+    background: white;
+}
+.contact-form h2 { color: #172554; margin-top: 0; }
+.contact-form > p { color: #64748b; }
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 25px;
+}
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 14px; font-weight: 600; color: #374151; }
+.field input, .field select, .field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font: inherit;
+}
+.field textarea { min-height: 125px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: 2px solid #c7d2fe;
+    border-color: #6366f1;
+}
+.send-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.send-btn:hover { background: #3730a3; }
+.form-message { color: #166534; font-size: 14px; margin-top: 15px; }
+@media(max-width: 760px) {
+    .contact-layout { grid-template-columns: 1fr; margin: 25px auto; }
+    .form-grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .contact-info, .contact-form { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="index.html">Intern<span>Connect</span></a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a href="students.html">Students</a>
+        <a href="companies.html">Companies</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<header class="contact-hero">
+    <span>WE'RE HERE TO HELP</span>
+    <h1>Let's start a conversation.</h1>
+    <p>
+        Have a question about internships or using our portal?
+        Send us a message using the form below.
+    </p>
+</header>
+
+<main class="contact-layout">
+
+    <section class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>
+            We welcome questions, feedback and suggestions
+            that can help improve the student experience.
+        </p>
+
+        <div class="contact-item">
+            <strong>✉ Email</strong>
+            <p>Use the contact form to send your message.</p>
+        </div>
+
+        <div class="contact-item">
+            <strong>🎓 For Students</strong>
+            <p>Questions about internship listings and applications.</p>
+        </div>
+
+        <div class="contact-item">
+            <strong>🏢 For Companies</strong>
+            <p>Questions about sharing internship opportunities.</p>
+        </div>
+
+        <div class="contact-item">
+            <strong>🕒 Availability</strong>
+            <p>This is a student project demonstration portal.</p>
+        </div>
+    </section>
+
+    <section class="contact-form">
+        <h2>Send Us a Message</h2>
+        <p>Enter your details and write your message.</p>
+
+        <form id="contactForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="name">Full Name *</label>
+                    <input id="name" name="name" type="text"
+                           placeholder="Your name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address *</label>
+                    <input id="email" name="email" type="email"
+                           placeholder="you@example.com" required>
+                </div>
+
+                <div class="field full">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Choose a subject</option>
+                        <option>Internship Enquiry</option>
+                        <option>Application Support</option>
+                        <option>Company Partnership</option>
+                        <option>Feedback</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="message">Your Message *</label>
+                    <textarea id="message" name="message"
+                              placeholder="How can we help you?" required></textarea>
+                </div>
+
+            </div>
+
+            <button class="send-btn" type="submit">Send Message →</button>
+            <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 InternConnect. Built for students and future professionals.</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+        "Demo message submitted! It has not been sent or saved to a database.";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

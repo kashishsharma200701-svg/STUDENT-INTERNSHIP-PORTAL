@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Student Internship Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #1e293b;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #111827;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 28px 20px;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.sidebar p {
+    padding: 14px;
+    background: #263449;
+    border-radius: 8px;
+    color: #93c5fd;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.admin-label {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+    color: #64748b;
+}
+
+.stats {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000008;
+    width: 260px;
+    margin-bottom: 30px;
+}
+
+.stats p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.stats h2 {
+    font-size: 35px;
+    color: #2563eb;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000008;
+    margin-bottom: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, textarea:focus {
+    border-color: #2563eb;
+}
+
+.internship-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+.view-btn, .delete-btn {
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.view-btn {
+    background: #2563eb;
+}
+
+.view-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    background: #dc2626;
+    margin-left: 5px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#internshipMessage, #status {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+}
+
+th {
+    color: #64748b;
+    background: #f8fafc;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.detail {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.close-btn {
+    float: right;
+    border: none;
+    background: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 18px 14px;
+    }
+
+    .internship-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header input {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>Student Internship Portal</h2>
+    <p>▣ &nbsp; Admin Dashboard</p>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>Admin Dashboard</h1>
+        <span class="admin-label">Administrator</span>
+    </div>
+
+    <p class="welcome">
+        Welcome back! Manage student applications and internship opportunities here.
+    </p>
+
+    <section class="stats">
+        <p>Total Applications</p>
+        <h2 id="totalCount">0</h2>
+    </section>
+
+    <!-- Add Internship Section -->
+    <section class="panel">
+        <div class="section-header">
+            <h2>Add New Internship</h2>
+        </div>
+
+        <form id="internshipForm">
+            <div class="internship-grid">
+                <input type="text" id="internshipTitle"
+                    placeholder="Internship Title" required>
+
+                <input type="text" id="internshipCompany"
+                    placeholder="Company Name" required>
+
+                <input type="text" id="internshipLocation"
+                    placeholder="Location" required>
+
+                <input type="text" id="internshipDuration"
+                    placeholder="Duration (e.g. 3 Months)" required>
+
+                <input type="text" id="internshipStipend"
+                    placeholder="Stipend (e.g. ₹8,000/month)">
+
+                <input type="text" id="internshipSkills"
+                    placeholder="Required Skills">
+
+                <input type="url" id="internshipApplyLink"
+                    placeholder="Application Link">
+            </div>
+
+            <textarea id="internshipDescription"
+                placeholder="Internship Description" required></textarea>
+
+            <button type="submit" class="view-btn" id="addInternshipBtn">
+                Add Internship
+            </button>
+
+            <p id="internshipMessage" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <!-- Internship List -->
+    <section class="panel">
+        <div class="section-header">
+            <h2>Manage Internships</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Duration</th>
+                        <th>Stipend</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="internshipTable">
+                    <tr>
+                        <td colspan="6">Loading internships...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="internshipListStatus" aria-live="polite"></p>
+    </section>
+
+    <!-- Student Applications -->
+    <section class="panel">
+        <div class="section-header">
+            <h2>Student Applications</h2>
+
+            <input type="text" id="searchInput"
+                placeholder="Search students or internships..."
+                style="max-width:280px;">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>College</th>
+                        <th>Course</th>
+                        <th>Internship Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                    <tr>
+                        <td colspan="6">Loading applications...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="status" aria-live="polite"></p>
+    </section>
+
+</main>
+
+<!-- Student Details Modal -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">Close</button>
+        <h2>Application Details</h2>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<script>
+const API = "http://localhost:8080/api";
+
+let students = [];
+let internships = [];
+
+function escapeHTML(value) {
+    return String(value ?? "-").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// Load student applications
+async function loadStudents() {
+    const table = document.getElementById("studentTable");
+    const status = document.getElementById("status");
+
+    try {
+        const response = await fetch(`${API}/students/all`, {
+            credentials: "include"
+        });
+
+        if (response.status === 403) {
+            table.innerHTML = `<tr><td colspan="6">Admin login required.</td></tr>`;
+            document.getElementById("totalCount").textContent = "0";
+            status.textContent = "Please sign in with your authorized admin account.";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load applications.");
+        }
+
+        students = await response.json();
+
+        document.getElementById("totalCount").textContent = students.length;
+        displayStudents(students);
+        status.textContent = "Applications loaded successfully.";
+
+    } catch (error) {
+        table.innerHTML = `<tr><td colspan="6">Unable to connect to backend.</td></tr>`;
+        status.textContent = error.message;
+    }
+}
+
+// Display applications
+function displayStudents(data) {
+    const table = document.getElementById("studentTable");
+
+    if (data.length === 0) {
+        table.innerHTML = `<tr><td colspan="6">No applications found.</td></tr>`;
+        return;
+    }
+
+    table.innerHTML = data.map(student => `
+        <tr>
+            <td>${escapeHTML(student.fullName)}</td>
+            <td>${escapeHTML(student.email)}</td>
+            <td>${escapeHTML(student.college)}</td>
+            <td>${escapeHTML(student.course)}</td>
+            <td>${escapeHTML(student.internshipTitle || "Not specified")}</td>
+            <td>
+                <button class="view-btn"
+                    onclick="viewDetails('${escapeHTML(student.id)}')">
+                    View
+                </button>
+
+                <button class="delete-btn"
+                    onclick="deleteStudent('${escapeHTML(student.id)}', this)">
+                    Delete
+                </button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+// View application details
+function viewDetails(studentId) {
+    const student = students.find(item => item.id === studentId);
+
+    if (!student) {
+        alert("Application not found.");
+        return;
+    }
+
+    const fields = [
+        ["Full Name", student.fullName],
+        ["Email", student.email],
+        ["College", student.college],
+        ["Course", student.course],
+        ["Semester / Year", student.year],
+        ["Internship Name", student.internshipTitle || "Not specified"],
+        ["Preferred Field", student.field],
+        ["Skills", student.skills],
+        ["Resume", student.resume],
+        ["Message", student.message]
+    ];
+
+    document.getElementById("detailsContent").innerHTML =
+        fields.map(([label, value]) => `
+            <div class="detail">
+                <strong>${escapeHTML(label)}:</strong>
+                ${escapeHTML(value)}
+            </div>
+        `).join("");
+
+    document.getElementById("detailsModal").style.display = "flex";
+}
+
+// Delete student application
+async function deleteStudent(studentId, button) {
+    const student = students.find(item => item.id === studentId);
+
+    if (!student) {
+        alert("Application not found.");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to delete the application of " +
+        student.fullName + "?")) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+        const response = await fetch(
+            `${API}/students/${encodeURIComponent(studentId)}`,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete application.");
+        }
+
+        students = students.filter(item => item.id !== studentId);
+
+        document.getElementById("totalCount").textContent = students.length;
+        filterStudents();
+
+        document.getElementById("status").textContent =
+            "Application deleted successfully.";
+
+        alert("Application deleted successfully!");
+
+    } catch (error) {
+        button.disabled = false;
+        button.textContent = "Delete";
+        alert(error.message);
+    }
+}
+
+// Search applications
+function filterStudents() {
+    const query = document.getElementById("searchInput").value.toLowerCase();
+
+    const filtered = students.filter(student =>
+        [
+            student.fullName,
+            student.email,
+            student.college,
+            student.course,
+            student.internshipTitle
+        ].some(value =>
+            String(value ?? "").toLowerCase().includes(query)
+        )
+    );
+
+    displayStudents(filtered);
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", filterStudents);
+
+// Close details popup
+function closeModal() {
+    document.getElementById("detailsModal").style.display = "none";
+}
+
+// Add new internship
+document.getElementById("internshipForm")
+    .addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const button = document.getElementById("addInternshipBtn");
+        const message = document.getElementById("internshipMessage");
+
+        const internship = {
+            title: document.getElementById("internshipTitle").value.trim(),
+            company: document.getElementById("internshipCompany").value.trim(),
+            location: document.getElementById("internshipLocation").value.trim(),
+            duration: document.getElementById("internshipDuration").value.trim(),
+            stipend: document.getElementById("internshipStipend").value.trim(),
+            skills: document.getElementById("internshipSkills").value.trim(),
+            applyLink: document.getElementById("internshipApplyLink").value.trim(),
+            description: document.getElementById("internshipDescription").value.trim()
+        };
+
+        button.disabled = true;
+        button.textContent = "Adding...";
+        message.textContent = "";
+
+        try {
+            const response = await fetch(`${API}/internships/add`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify(internship)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to add internship.");
+            }
+
+            message.textContent = "Internship added successfully!";
+            message.style.color = "green";
+
+            this.reset();
+            await loadInternships();
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "#dc2626";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Add Internship";
+        }
+    });
+
+// Load all internships
+async function loadInternships() {
+    const table = document.getElementById("internshipTable");
+    const status = document.getElementById("internshipListStatus");
+
+    try {
+        const response = await fetch(`${API}/internships/all`);
+
+        if (!response.ok) {
+            throw new Error("Unable to load internships.");
+        }
+
+        internships = await response.json();
+
+        if (internships.length === 0) {
+            table.innerHTML = `<tr><td colspan="6">No internships available.</td></tr>`;
+            status.textContent = "";
+            return;
+        }
+
+        table.innerHTML = internships.map(internship => `
+            <tr>
+                <td>${escapeHTML(internship.title)}</td>
+                <td>${escapeHTML(internship.company)}</td>
+                <td>${escapeHTML(internship.location)}</td>
+                <td>${escapeHTML(internship.duration)}</td>
+                <td>${escapeHTML(internship.stipend)}</td>
+                <td>
+                    <button class="delete-btn"
+                        onclick="deleteInternship('${escapeHTML(internship.id)}', this)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+        status.textContent = `${internships.length} internships found.`;
+
+    } catch (error) {
+        table.innerHTML = `<tr><td colspan="6">Unable to load internships.</td></tr>`;
+        status.textContent = error.message;
+    }
+}
+
+// Delete internship
+async function deleteInternship(internshipId, button) {
+    const internship = internships.find(item => item.id === internshipId);
+
+    if (!internship) {
+        alert("Internship not found.");
+        return;
+    }
+
+    if (!confirm("Delete " + internship.title + " at " +
+        internship.company + "?")) {
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+        const response = await fetch(
+            `${API}/internships/${encodeURIComponent(internshipId)}`,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete internship.");
+        }
+
+        await loadInternships();
+        alert("Internship deleted successfully!");
+
+    } catch (error) {
+        button.disabled = false;
+        button.textContent = "Delete";
+        alert(error.message);
+    }
+}
+
+// Load dashboard data
+loadStudents();
+loadInternships();
+
+</script>
+
+</body>
+</html>

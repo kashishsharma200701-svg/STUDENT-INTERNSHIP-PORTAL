@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Companies | Student Internship Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .company-hero {
+            padding: 58px 6.2%;
+            color: white;
+            background: linear-gradient(115deg, #352b91, #5143db, #5883ff);
+        }
+        .company-hero small {
+            color: #dedbff;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+        .company-hero h1 {
+            max-width: 720px;
+            margin: 13px 0;
+            font-size: clamp(32px, 4vw, 47px);
+            line-height: 1.2;
+        }
+        .company-hero p {
+            max-width: 650px;
+            color: #ecebff;
+        }
+        .company-hero a {
+            display: inline-block;
+            margin-top: 23px;
+            padding: 13px 20px;
+            border-radius: 10px;
+            background: white;
+            color: #4b3cd1;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .company-main {
+            padding: 48px 6.2% 65px;
+            background: #f7f8fd;
+        }
+        .company-heading {
+            margin-bottom: 28px;
+        }
+        .company-heading h2 {
+            font-size: 28px;
+        }
+        .company-heading p {
+            color: #667493;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .company-card {
+            padding: 26px;
+            background: white;
+            border: 1px solid #e8ebf4;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(30,40,90,.04);
+        }
+        .company-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #efedff;
+            color: #5c4cf0;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+        .company-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+        .company-card p {
+            color: #667493;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .company-card a {
+            color: #5c4cf0;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .company-steps {
+            margin-top: 35px;
+            padding: 30px;
+            background: white;
+            border: 1px solid #e8ebf4;
+            border-radius: 16px;
+        }
+        .company-steps h2 {
+            margin-bottom: 22px;
+            font-size: 23px;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+        .step-number {
+            color: #5c4cf0;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .steps-grid h3 {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .steps-grid p {
+            color: #667493;
+            font-size: 12px;
+        }
+        @media(max-width: 750px) {
+            .company-grid, .steps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media(max-width: 520px) {
+            .company-grid, .steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🎓 <span>Student <b>Internship</b> Portal</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a href="students.html">Students</a>
+        <a class="active" href="companies.html">Companies</a>
+        <a href="apply.html">Apply</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="login-btn">Partner With Us ↗</a>
+</header>
+
+<section class="company-hero">
+    <small>CONNECT WITH EMERGING TALENT</small>
+    <h1>Find the Next Generation of Talent</h1>
+    <p>Connect with aspiring students, introduce internship opportunities and help learners gain valuable practical experience.</p>
+    <a href="contact.html">Become a Partner →</a>
+</section>
+
+<main class="company-main">
+    <div class="company-heading">
+        <h2>For Companies & Employers</h2>
+        <p>Explore ways to connect with students and support their professional growth.</p>
+    </div>
+
+    <div class="company-grid">
+        <article class="company-card">
+            <div class="company-icon">＋</div>
+            <h3>Share Opportunities</h3>
+            <p>Provide details about internship roles, required skills and learning objectives.</p>
+            <a href="contact.html">Enquire about posting →</a>
+        </article>
+
+        <article class="company-card">
+            <div class="company-icon">♙</div>
+            <h3>Reach Student Talent</h3>
+            <p>Introduce your organization to students interested in developing relevant skills.</p>
+            <a href="internships.html">View internship areas →</a>
+        </article>
+
+        <article class="company-card">
+            <div class="company-icon">◇</div>
+            <h3>Support Career Growth</h3>
+            <p>Help learners gain practical exposure through meaningful internship experiences.</p>
+            <a href="about.html">Learn about our portal →</a>
+        </article>
+    </div>
+
+    <section class="company-steps">
+        <h2>How Partnership Can Work</h2>
+        <div class="steps-grid">
+            <article>
+                <span class="step-number">STEP 01</span>
+                <h3>Share Your Requirements</h3>
+                <p>Describe the internship role, skills, duration and eligibility criteria.</p>
+            </article>
+            <article>
+                <span class="step-number">STEP 02</span>
+                <h3>Review Applications</h3>
+                <p>Review suitable student applications through an agreed process.</p>
+            </article>
+            <article>
+                <span class="step-number">STEP 03</span>
+                <h3>Support Learning</h3>
+                <p>Provide guidance and practical learning opportunities to selected students.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <div class="logo">🎓 <span>Student <b>Internship</b> Portal</span></div>
+        <p>Your skills. Your opportunities. Your future.</p>
+    </div>
+    <div class="footer-right">
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="internships.html">Internships</a>
+        </div>
+        <p>© 2026 Student Internship Portal. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

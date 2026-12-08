@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | Student Internship Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .student-hero {
+            padding: 55px 6.2%;
+            background: linear-gradient(115deg, #352b91, #5143db, #5883ff);
+            color: white;
+        }
+        .student-hero small {
+            color: #dedbff;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+        .student-hero h1 {
+            font-size: clamp(32px, 4vw, 46px);
+            margin: 12px 0;
+        }
+        .student-hero p {
+            max-width: 650px;
+            color: #ecebff;
+        }
+        .student-main {
+            padding: 45px 6.2% 65px;
+            background: #f7f8fd;
+        }
+        .welcome-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .welcome-row h2 {
+            font-size: 25px;
+        }
+        .welcome-row p {
+            color: #667493;
+            font-size: 13px;
+        }
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .student-card {
+            padding: 25px;
+            border: 1px solid #e8ebf4;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 6px 20px rgba(30,40,90,.04);
+        }
+        .student-card .symbol {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #efedff;
+            color: #5c4cf0;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+        .student-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+        .student-card p {
+            font-size: 13px;
+            color: #667493;
+            margin-bottom: 20px;
+        }
+        .student-card a {
+            color: #5c4cf0;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .student-tip {
+            margin-top: 28px;
+            padding: 26px;
+            border-radius: 16px;
+            background: #eae8ff;
+        }
+        .student-tip h3 {
+            margin-bottom: 8px;
+        }
+        .student-tip p {
+            color: #515b7c;
+            font-size: 14px;
+        }
+        @media(max-width: 800px) {
+            .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media(max-width: 550px) {
+            .student-grid { grid-template-columns: 1fr; }
+            .welcome-row { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🎓 <span>Student <b>Internship</b> Portal</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a class="active" href="students.html">Students</a>
+        <a href="companies.html">Companies</a>
+        <a href="apply.html">Apply</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <a href="apply.html" class="login-btn">Get Started ↗</a>
+</header>
+
+<section class="student-hero">
+    <small>YOUR CAREER JOURNEY STARTS HERE</small>
+    <h1>Welcome, Future Professional!</h1>
+    <p>Prepare for your career, explore opportunities and build the skills that help you take your next step.</p>
+</section>
+
+<main class="student-main">
+    <div class="welcome-row">
+        <div>
+            <h2>Student Career Hub</h2>
+            <p>Everything you need to get started in one place.</p>
+        </div>
+    </div>
+
+    <div class="student-grid">
+        <article class="student-card">
+            <div class="symbol">◎</div>
+            <h3>Explore Internships</h3>
+            <p>Discover internship opportunities in web development, Java, databases and AI.</p>
+            <a href="internships.html">Browse opportunities →</a>
+        </article>
+
+        <article class="student-card">
+            <div class="symbol">✎</div>
+            <h3>Build Your Profile</h3>
+            <p>Prepare your student details and share your skills with potential employers.</p>
+            <a href="apply.html">Enter your details →</a>
+        </article>
+
+        <article class="student-card">
+            <div class="symbol">◇</div>
+            <h3>Showcase Your Skills</h3>
+            <p>Identify your technical skills and areas where you want to improve.</p>
+            <a href="about.html">Learn about our portal →</a>
+        </article>
+
+        <article class="student-card">
+            <div class="symbol">▤</div>
+            <h3>Prepare Your Resume</h3>
+            <p>Organize your education, skills and projects before applying for internships.</p>
+            <a href="apply.html">Start an application →</a>
+        </article>
+
+        <article class="student-card">
+            <div class="symbol">↗</div>
+            <h3>Apply with Confidence</h3>
+            <p>Review the internship details and complete the application form carefully.</p>
+            <a href="apply.html">Apply now →</a>
+        </article>
+
+        <article class="student-card">
+            <div class="symbol">✉</div>
+            <h3>Need Help?</h3>
+            <p>Contact the portal team if you have questions or need assistance.</p>
+            <a href="contact.html">Contact us →</a>
+        </article>
+    </div>
+
+    <section class="student-tip">
+        <h3>💡 Career Tip of the Day</h3>
+        <p>Start with the skills you already know, create a small project to demonstrate them, and keep learning as you explore internship opportunities.</p>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <div class="logo">🎓 <span>Student <b>Internship</b> Portal</span></div>
+        <p>Your skills. Your opportunities. Your future.</p>
+    </div>
+    <div class="footer-right">
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="internships.html">Internships</a>
+        </div>
+        <p>© 2026 Student Internship Portal. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

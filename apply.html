@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply for Internship | InternConnect</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.apply-section {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 28px;
+}
+
+.apply-info {
+    background: linear-gradient(145deg, #111827, #293b65);
+    color: white;
+    padding: 35px;
+    border-radius: 22px;
+    align-self: start;
+}
+
+.apply-info h1 {
+    font-size: 34px;
+    margin-top: 0;
+}
+
+.apply-info p {
+    color: #d5def0;
+    line-height: 1.7;
+}
+
+.info-item {
+    margin-top: 25px;
+}
+
+.info-item strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.apply-form {
+    background: white;
+    padding: 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px #1725540c;
+}
+
+.apply-form h2 {
+    margin-top: 0;
+    color: #172554;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: 2px solid #c7d2fe;
+    border-color: #6366f1;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #4f46e5;
+    color: white;
+    border: 0;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #3730a3;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media(max-width: 760px) {
+    .apply-section {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .apply-info,
+    .apply-form {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="index.html">Intern<span>Connect</span></a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a href="students.html">Students</a>
+        <a href="companies.html">Companies</a>
+        <a href="apply.html">Apply Now</a>
+    </div>
+</nav>
+
+<main class="apply-section">
+
+    <section class="apply-info">
+        <p>YOUR NEXT STEP STARTS HERE</p>
+
+        <h1>Apply for your next opportunity.</h1>
+
+        <p>
+            Share your details, highlight your skills and take the first
+            step towards gaining practical industry experience.
+        </p>
+
+        <div class="info-item">
+            <strong>01 — Share your profile</strong>
+            <p>Enter your academic and contact details.</p>
+        </div>
+
+        <div class="info-item">
+            <strong>02 — Choose your field</strong>
+            <p>Select an internship area that matches your interests.</p>
+        </div>
+
+        <div class="info-item">
+            <strong>03 — Get ready to grow</strong>
+            <p>Prepare your resume and get ready for new opportunities.</p>
+        </div>
+    </section>
+
+    <section class="apply-form">
+
+        <h2>Internship Application</h2>
+        <p>Fill in the details below.</p>
+
+        <form id="applicationForm">
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="internshipTitle">Select an Internship *</label>
+
+                    <select id="internshipTitle"
+                        name="internshipTitle" required>
+                        <option value="">Loading internships...</option>
+                    </select>
+
+                    <small id="internshipStatus" aria-live="polite"></small>
+                </div>
+
+                <div class="field">
+                    <label for="name">Full Name *</label>
+                    <input id="name" name="name" type="text"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address *</label>
+                    <input id="email" name="email" type="email"
+                        placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="college">College / University *</label>
+                    <input id="college" name="college" type="text"
+                        placeholder="Your college name" required>
+                </div>
+
+                <div class="field">
+                    <label for="course">Course *</label>
+                    <select id="course" name="course" required>
+                        <option value="">Select course</option>
+                        <option>BCA</option>
+                        <option>B.Tech</option>
+                        <option>BBA</option>
+                        <option>MCA</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="year">Current Semester / Year *</label>
+                    <input id="year" name="year" type="text"
+                        placeholder="e.g. Semester 3" required>
+                </div>
+
+                <div class="field">
+                    <label for="field">Preferred Field *</label>
+                    <select id="field" name="field" required>
+                        <option value="">Choose a field</option>
+                        <option>Web Development</option>
+                        <option>Java Development</option>
+                        <option>Python Development</option>
+                        <option>Data Analytics</option>
+                        <option>Artificial Intelligence</option>
+                        <option>UI/UX Design</option>
+                        <option>Digital Marketing</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="skills">Skills</label>
+                    <input id="skills" name="skills" type="text"
+                        placeholder="e.g. HTML, CSS, Java, MySQL">
+                </div>
+
+                <div class="field full">
+                    <label for="resume">Resume Link (optional)</label>
+                    <input id="resume" name="resume" type="url"
+                        placeholder="Paste your resume link">
+                </div>
+
+                <div class="field full">
+                    <label for="message">Why are you interested?</label>
+                    <textarea id="message" name="message"
+                        placeholder="Tell us about your interests and goals"></textarea>
+                </div>
+
+            </div>
+
+            <button class="submit-btn" type="submit">
+                Submit Application →
+            </button>
+
+            <p id="formMessage" class="form-message" role="status"></p>
+
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 InternConnect. Built for students and future professionals.</p>
+</footer>
+
+<script>
+const API = "http://localhost:8080/api";
+
+const internshipSelect = document.getElementById("internshipTitle");
+const internshipStatus = document.getElementById("internshipStatus");
+
+// Load internships from database
+async function loadInternships() {
+    const selectedFromURL =
+        new URLSearchParams(window.location.search).get("internship");
+
+    try {
+        const response = await fetch(`${API}/internships/all`);
+
+        if (!response.ok) {
+            throw new Error("Unable to load internships.");
+        }
+
+        const internships = await response.json();
+
+        internshipSelect.innerHTML =
+            '<option value="">Select an internship</option>';
+
+        internships.forEach(internship => {
+            const option = document.createElement("option");
+
+            option.value = internship.title;
+            option.textContent =
+                internship.title + " — " + internship.company;
+
+            internshipSelect.appendChild(option);
+        });
+
+        if (selectedFromURL) {
+            const matchingInternship = internships.find(item =>
+                item.title.toLowerCase() === selectedFromURL.toLowerCase()
+            );
+
+            if (matchingInternship) {
+                internshipSelect.value = matchingInternship.title;
+            }
+        }
+
+        if (internships.length === 0) {
+            internshipStatus.textContent =
+                "No internships available right now.";
+        } else {
+            internshipStatus.textContent =
+                internships.length + " internships available.";
+        }
+
+    } catch (error) {
+        internshipSelect.innerHTML =
+            '<option value="">Unable to load internships</option>';
+
+        internshipStatus.textContent =
+            "Please check that the backend is running and refresh the page.";
+    }
+}
+
+// Load internships when page opens
+loadInternships();
+
+// Submit application
+document.getElementById("applicationForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const form = this;
+    const message = document.getElementById("formMessage");
+    const button = form.querySelector(".submit-btn");
+
+    const studentData = {
+        fullName: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        college: document.getElementById("college").value.trim(),
+        course: document.getElementById("course").value,
+        year: document.getElementById("year").value.trim(),
+        field: document.getElementById("field").value,
+        skills: document.getElementById("skills").value.trim(),
+        resume: document.getElementById("resume").value.trim(),
+        message: document.getElementById("message").value.trim(),
+        internshipTitle: internshipSelect.value
+    };
+
+    if (!studentData.internshipTitle) {
+        message.style.color = "#dc2626";
+        message.textContent = "Please select an internship first.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    message.style.color = "#374151";
+    message.textContent = "Please wait...";
+
+    try {
+        const response = await fetch(`${API}/students/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(studentData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Registration failed.");
+        }
+
+        message.style.color = "#166534";
+        message.textContent =
+            "Application submitted successfully! Your details have been saved.";
+
+        form.reset();
+
+    } catch (error) {
+        message.style.color = "#dc2626";
+        message.textContent =
+            error.message || "Something went wrong. Please try again.";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Submit Application →";
+    }
+});
+</script>
+
+</body>
+</html>

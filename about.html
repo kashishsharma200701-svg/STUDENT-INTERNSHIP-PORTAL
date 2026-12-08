@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | InternConnect</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.about-hero {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+.about-hero .eyebrow {
+    color: #4f46e5;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+.about-hero h1 {
+    max-width: 780px;
+    margin: 18px auto;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    color: #172554;
+}
+.about-hero p {
+    max-width: 680px;
+    margin: auto;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+}
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 22px;
+}
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+.about-intro h2, .section-heading {
+    color: #172554;
+    font-size: 30px;
+}
+.about-intro p {
+    color: #64748b;
+    line-height: 1.9;
+}
+.mission-card {
+    background: #172554;
+    color: white;
+    padding: 32px;
+    border-radius: 20px;
+}
+.mission-card p {
+    color: #dbeafe;
+    line-height: 1.8;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+.feature-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 25px;
+    background: white;
+    transition: transform .2s, box-shadow .2s;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #17255412;
+}
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #eef2ff;
+    font-size: 24px;
+}
+.feature-card h3 { color: #172554; }
+.feature-card p { color: #64748b; line-height: 1.7; }
+.about-cta {
+    margin-top: 45px;
+    padding: 38px;
+    border-radius: 22px;
+    text-align: center;
+    background: #eef2ff;
+}
+.about-cta h2 { color: #172554; }
+.about-cta p { color: #64748b; }
+.about-cta a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+@media(max-width: 760px) {
+    .about-intro, .feature-grid { grid-template-columns: 1fr; }
+    .about-hero { padding: 50px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="index.html">Intern<span>Connect</span></a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a href="students.html">Students</a>
+        <a href="companies.html">Companies</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<header class="about-hero">
+    <div class="eyebrow">ABOUT INTERNCONNECT</div>
+    <h1>Connecting student potential with real opportunities.</h1>
+    <p>
+        InternConnect is a student-focused internship portal concept
+        designed to help students explore career paths, discover internship
+        opportunities and prepare for the professional world.
+    </p>
+</header>
+
+<main class="about-container">
+
+    <section class="about-intro">
+        <div>
+            <h2>Who We Are</h2>
+            <p>
+                InternConnect is designed as a bridge between students and
+                organizations offering internship opportunities. The portal
+                brings useful information into one place so students can
+                explore different fields and take the next step in their careers.
+            </p>
+            <p>
+                Our goal is to make internship discovery simple, organized
+                and accessible for students from different academic backgrounds.
+            </p>
+        </div>
+
+        <div class="mission-card">
+            <h2>Our Mission</h2>
+            <p>
+                To help students connect their academic learning with
+                practical experience by making internship information
+                easier to discover and understand.
+            </p>
+            <h3>Our Vision</h3>
+            <p>
+                A future where every student can explore career options,
+                develop useful skills and prepare confidently for employment.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-heading">What Our Portal Offers</h2>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">🔎</div>
+                <h3>Explore Internships</h3>
+                <p>
+                    Browse internship examples across technology,
+                    design, analytics and other career fields.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Easy Applications</h3>
+                <p>
+                    Use a structured application form to enter academic
+                    details, skills and career interests.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Career Preparation</h3>
+                <p>
+                    Discover guidance that can help students prepare
+                    for internships and professional opportunities.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <h2>Ready to explore your next opportunity?</h2>
+        <p>Start browsing internship options and find a field that interests you.</p>
+        <a href="internships.html">Explore Internships →</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 InternConnect. Built for students and future professionals.</p>
+</footer>
+
+</body>
+</html>

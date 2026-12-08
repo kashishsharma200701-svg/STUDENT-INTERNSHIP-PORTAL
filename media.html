@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Resources | InternConnect</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.media-hero {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+.media-hero .eyebrow {
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.media-hero h1 {
+    color: #172554;
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 16px 0;
+}
+.media-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #64748b;
+    line-height: 1.8;
+}
+.media-container {
+    max-width: 1100px;
+    padding: 40px 22px 65px;
+    margin: auto;
+}
+.media-heading {
+    color: #172554;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.section-description {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+.resource-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    transition: transform .2s, box-shadow .2s;
+}
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #17255412;
+}
+.resource-banner {
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+}
+.resource-card:nth-child(2) .resource-banner {
+    background: linear-gradient(135deg, #dcfce7, #dbeafe);
+}
+.resource-card:nth-child(3) .resource-banner {
+    background: linear-gradient(135deg, #fef3c7, #ffedd5);
+}
+.resource-content { padding: 22px; }
+.resource-tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.resource-content h3 { color: #172554; }
+.resource-content p {
+    color: #64748b;
+    line-height: 1.7;
+    min-height: 70px;
+}
+.resource-link {
+    color: #4f46e5;
+    font-weight: 700;
+    text-decoration: none;
+}
+.resource-link:hover { text-decoration: underline; }
+.tips-panel {
+    margin-top: 50px;
+    background: #172554;
+    border-radius: 22px;
+    padding: 32px;
+    color: white;
+}
+.tips-panel h2 { margin-top: 0; }
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.tip { color: #dbeafe; line-height: 1.7; }
+.tip strong { display: block; color: white; margin-bottom: 8px; }
+.media-cta {
+    margin-top: 35px;
+    padding: 30px;
+    background: #eef2ff;
+    text-align: center;
+    border-radius: 20px;
+}
+.media-cta h2 { color: #172554; }
+.media-cta p { color: #64748b; }
+.media-cta a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #4f46e5;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+@media(max-width: 760px) {
+    .resource-grid, .tips-grid { grid-template-columns: 1fr; }
+    .resource-content p { min-height: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="index.html">Intern<span>Connect</span></a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="internships.html">Internships</a>
+        <a href="students.html">Students</a>
+        <a href="companies.html">Companies</a>
+        <a href="media.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<header class="media-hero">
+    <div class="eyebrow">LEARN • PRACTISE • GROW</div>
+    <h1>Resources for your next career step.</h1>
+    <p>
+        Explore learning resources to build technical skills,
+        prepare for interviews and get ready for internship opportunities.
+    </p>
+</header>
+
+<main class="media-container">
+
+    <h2 class="media-heading">Explore Learning Resources</h2>
+    <p class="section-description">
+        Start with a topic that matches your current learning goals.
+    </p>
+
+    <section class="resource-grid">
+
+        <article class="resource-card">
+            <div class="resource-banner">💻</div>
+            <div class="resource-content">
+                <span class="resource-tag">TECHNICAL SKILLS</span>
+                <h3>Web Development</h3>
+                <p>
+                    Learn website structure, styling and basic
+                    interactivity using HTML, CSS and JavaScript.
+                </p>
+                <a class="resource-link"
+                   href="https://developer.mozilla.org/en-US/docs/Learn_web_development"
+                   target="_blank" rel="noopener noreferrer">
+                    Start learning ↗
+                </a>
+            </div>
+        </article>
+
+        <article class="resource-card">
+            <div class="resource-banner">☕</div>
+            <div class="resource-content">
+                <span class="resource-tag">PROGRAMMING</span>
+                <h3>Java Programming</h3>
+                <p>
+                    Explore Java concepts, syntax, object-oriented
+                    programming and practical examples.
+                </p>
+                <a class="resource-link"
+                   href="https://dev.java/learn/"
+                   target="_blank" rel="noopener noreferrer">
+                    Start learning ↗
+                </a>
+            </div>
+        </article>
+
+        <article class="resource-card">
+            <div class="resource-banner">🎯</div>
+            <div class="resource-content">
+                <span class="resource-tag">CAREER PREPARATION</span>
+                <h3>Interview Preparation</h3>
+                <p>
+                    Understand interview preparation, communication
+                    skills and ways to present your experience.
+                </p>
+                <a class="resource-link"
+                   href="https://www.ncs.gov.in/"
+                   target="_blank" rel="noopener noreferrer">
+                    Explore career resources ↗
+                </a>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="tips-panel">
+        <h2>Build a Strong Internship Profile</h2>
+
+        <div class="tips-grid">
+            <div class="tip">
+                <strong>01. Practise Regularly</strong>
+                Spend time learning concepts and applying them in small projects.
+            </div>
+
+            <div class="tip">
+                <strong>02. Build Your Resume</strong>
+                Mention your skills, academic projects and relevant achievements.
+            </div>
+
+            <div class="tip">
+                <strong>03. Prepare to Explain</strong>
+                Practise explaining your projects, your role and what you learned.
+            </div>
+        </div>
+    </section>
+
+    <section class="media-cta">
+        <h2>Ready to find an opportunity?</h2>
+        <p>Explore internship examples listed on our portal.</p>
+        <a href="internships.html">Browse Internships →</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 InternConnect. Built for students and future professionals.</p>
+</footer>
+
+</body>
+</html>
